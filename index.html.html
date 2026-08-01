@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Concierge - Votre Concierge Personnel 24/7 pour le Quotidien</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#ff6b00',
+              orangeHover: '#e05d00',
+              blue: '#3b82f6',
+              purple: '#8b5cf6',
+              bgLight: '#f8fafc'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #f0f4f8 0%, #fefefe 40%, #eef2ff 100%);
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05), 0 0 15px rgba(255, 255, 255, 0.8) inset;
+      border-radius: 2rem;
+    }
+
+    .glass-card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 60px -20px rgba(255, 107, 0, 0.12), 0 10px 20px -10px rgba(59, 130, 246, 0.1);
+    }
+
+    .gradient-badge {
+      background: linear-gradient(90deg, #ffedd5 0%, #fee2e2 100%);
+      border: 1px solid #fdba74;
+    }
+
+    .gradient-btn-orange {
+      background: linear-gradient(135deg, #ff6b00 0%, #ff8800 100%);
+      box-shadow: 0 10px 25px -5px rgba(255, 107, 0, 0.4);
+    }
+    .gradient-btn-orange:hover {
+      background: linear-gradient(135deg, #e05d00 0%, #ff6b00 100%);
+      box-shadow: 0 15px 30px -5px rgba(255, 107, 0, 0.6);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="antialiased text-slate-800 relative overflow-x-hidden selection:bg-orange-200 selection:text-orange-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b border-slate-200/60 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-orange to-amber-400 flex items-center justify-center text-white text-xl shadow-lg shadow-orange-500/30 group-hover:scale-105 transition">
+          <i class="fa-solid fa-sparkles"></i>
+        </div>
+        <span class="font-extrabold text-2xl tracking-tight text-slate-900 font-['Outfit']">
+          Aura<span class="text-brand-orange"> Concierge</span>
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+        <a href="#hero" class="hover:text-brand-orange transition">Accueil</a>
+        <a href="#demo" class="hover:text-brand-orange transition flex items-center gap-1.5">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-orange"></span>
+          </span>
+          Essayer le Service
+        </a>
+        <a href="#features" class="hover:text-brand-orange transition">Services</a>
+        <a href="#pricing" class="hover:text-brand-orange transition">Abonnements</a>
+        <a href="#testimonials" class="hover:text-brand-orange transition">Témoignages</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center space-x-3">
+        <button onclick="openAuthModal('login')" class="hidden sm:inline-flex text-slate-700 hover:text-slate-900 font-bold text-sm px-4 py-2.5 rounded-xl transition">
+          Connexion
+        </button>
+        <button onclick="openAuthModal('signup')" class="gradient-btn-orange text-white font-bold text-sm px-5 py-2.5 rounded-2xl transition flex items-center gap-2">
+          <span>Rejoindre le Club</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative pt-8 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+    <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-tr from-orange-200/40 via-blue-200/30 to-purple-200/30 blur-3xl -z-10 rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full gradient-badge text-orange-900 text-xs font-bold shadow-sm">
+            <i class="fa-solid fa-crown text-amber-500"></i>
+            <span>Conciergerie Privée : Votre Assistant Personnel & Réseau d'Experts 24/7</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 font-['Outfit'] leading-[1.15] tracking-tight">
+            Votre Concierge Personnel <br class="hidden sm:inline"/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-amber-500 to-brand-blue">
+              Pour Simplifier Votre Quotidien.
+            </span>
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Une réactivité instantanée alliée au savoir-faire de nos concierges dédiés. Pour vos réservations complexes, démarches, livraisons ou voyages, nous prenons directement tout en charge.
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#demo" class="w-full sm:w-auto gradient-btn-orange text-white font-bold text-base px-8 py-4 rounded-2xl transition text-center shadow-lg flex items-center justify-center gap-3">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Tester une demande en direct</span>
+            </a>
+            
+            <a href="#pricing" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-800 font-bold text-base px-8 py-4 rounded-2xl transition border border-slate-200 shadow-sm text-center flex items-center justify-center gap-2">
+              <i class="fa-solid fa-tags text-brand-blue"></i>
+              <span>Voir les formules dès 0€</span>
+            </a>
+          </div>
+
+          <!-- Social Proof Bar -->
+          <div class="pt-6 border-t border-slate-200/80 flex items-center justify-center lg:justify-start space-x-6 text-xs text-slate-500 font-medium">
+            <div class="flex items-center space-x-1 text-amber-400">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <span class="text-slate-700 font-bold ml-1">4.9/5</span>
+            </div>
+            <span>•</span>
+            <span>+12 400 membres actifs</span>
+            <span>•</span>
+            <span class="text-emerald-600 font-bold flex items-center gap-1">
+              <i class="fa-solid fa-clock"></i> ~18h économisées/mois
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Live Interactive Chat Demo -->
+        <div class="lg:col-span-5 relative" id="demo">
+          <div class="glass-card p-6 sm:p-8 relative z-10 shadow-2xl">
+            
+            <!-- Header Demo -->
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-bold shadow-md relative">
+                  <i class="fa-solid fa-user-shield text-brand-orange"></i>
+                  <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center text-[8px]" title="Concierge Dédié">
+                    <i class="fa-solid fa-check text-white"></i>
+                  </span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">Aura Concierge Personnel</h3>
+                  <p class="text-xs text-slate-500 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Service Privé Actif 24/7
+                  </p>
+                </div>
+              </div>
+
+              <button onclick="resetConciergeChat()" class="text-xs text-slate-400 hover:text-slate-700 p-2 rounded-xl transition" title="Réinitialiser">
+                <i class="fa-solid fa-rotate-left"></i>
+              </button>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="space-y-2 mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Exemples de demandes quotidiennes :</span>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="sendQuickPrompt('Trouve-moi un restaurant italien cosy pour 2 ce vendredi à 20h30')" class="text-xs bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-700 px-3 py-1.5 rounded-xl font-medium transition border border-slate-200/60">
+                  🍽️ Resto cosy pour vendredi
+                </button>
+                <button onclick="sendQuickPrompt('Organise mon week-end surprise en Normandie pour moins de 400€')" class="text-xs bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-700 px-3 py-1.5 rounded-xl font-medium transition border border-slate-200/60">
+                  🚗 Week-end Normandie
+                </button>
+                <button onclick="sendQuickPrompt('Planifie la livraison d’un bouquet de pivoines fraîches')" class="text-xs bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-700 px-3 py-1.5 rounded-xl font-medium transition border border-slate-200/60">
+                  💐 Livraison fleurs
+                </button>
+              </div>
+            </div>
+
+            <!-- Chat Output Feed -->
+            <div id="conciergeChatFeed" class="bg-slate-50/80 rounded-2xl p-4 min-h-[220px] max-h-[280px] overflow-y-auto space-y-3 border border-slate-200/60 text-xs sm:text-sm">
+              <div class="flex items-start space-x-2.5">
+                <div class="w-7 h-7 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center flex-shrink-0 text-xs font-bold mt-0.5">
+                  <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl rounded-tl-none border border-slate-200/80 shadow-sm text-slate-700 leading-relaxed">
+                  Bonjour ! Je suis Aura, votre concierge personnel. Que puis-je prendre en charge pour vous aujourd'hui ?
+                </div>
+              </div>
+            </div>
+
+            <!-- Typing Spinner -->
+            <div id="conciergeTyping" class="hidden my-2 text-xs text-orange-600 font-semibold flex items-center space-x-2">
+              <i class="fa-solid fa-compass animate-spin"></i>
+              <span class="animate-pulse">Aura traite votre demande et prépare votre solution sur-mesure...</span>
+            </div>
+
+            <!-- Chat Input Form -->
+            <form onsubmit="handleConciergeSubmit(event)" class="mt-4">
+              <div class="bg-slate-900 text-white rounded-2xl p-2 flex items-center space-x-2 shadow-lg">
+                <input 
+                  type="text" 
+                  id="conciergeInput" 
+                  placeholder="Ex: Réserve un court de tennis demain soir..." 
+                  class="flex-1 bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 outline-none px-2"
+                  autocomplete="off"
+                />
+                <button type="submit" class="gradient-btn-orange text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition">
+                  <span>Traiter</span>
+                  <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="absolute -bottom-6 -left-6 glass-card p-4 flex items-center space-x-3 shadow-xl z-20 hidden sm:flex">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl font-bold">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 font-bold uppercase">Temps moyen de réponse</div>
+              <div class="text-lg font-extrabold text-slate-900">&lt; 45 Secondes</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-orange bg-orange-100 px-3.5 py-1.5 rounded-full">
+          Services de Conciergerie Privée
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 font-['Outfit']">
+          Ce que votre concierge fait pour vous au quotidien
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          De la gestion de vos imprévus aux moments d'exception, confiez n'importe quelle requête à Aura par message ou voix.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Card 1 -->
+        <div class="glass-card p-8 glass-card-hover border border-slate-200/80 space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-orange-100 text-brand-orange flex items-center justify-center text-2xl font-bold shadow-sm">
+            <i class="fa-solid fa-plane-departure"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Voyages & Escapades Sur-Mesure</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Recherche de billets, réservation des meilleurs hôtels au meilleur prix, création d'itinéraires détaillés et conciergerie locale pendant votre séjour.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card p-8 glass-card-hover border border-slate-200/80 space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center text-2xl font-bold shadow-sm">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Restos, Sorties & Billetterie</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Obtenez des tables dans les restaurants complets, réservez des places de concerts, théâtre ou événements sportifs en un instant.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card p-8 glass-card-hover border border-slate-200/80 space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl font-bold shadow-sm">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Achats, Cadeaux & Livraisons</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Trouvez le cadeau parfait pour vos proches, commandez des livraisons de fleurs, trouvez les meilleurs prix pour vos achats du quotidien.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-20 bg-gradient-to-b from-slate-50 to-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-blue bg-blue-100 px-3.5 py-1.5 rounded-full">
+          Formules d'Abonnement
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 font-['Outfit']">
+          Choisissez l'abonnement adapté à votre rythme de vie
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        
+        <!-- Package 1 -->
+        <div class="glass-card p-8 flex flex-col justify-between border border-slate-200/80 relative">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Basic Package</div>
+            <h3 class="text-2xl font-bold text-slate-900">Découverte</h3>
+            <div class="my-6">
+              <span class="text-4xl font-extrabold text-slate-900">0€</span>
+              <span class="text-slate-500 text-sm"> / mois</span>
+            </div>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-600 mb-8">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> 5 demandes de conciergerie / mois</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Recherche de voyages & restos</li>
+            </ul>
+          </div>
+          <button onclick="openAuthModal('signup', 'Basic')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 rounded-2xl transition text-sm">
+            Commencer Gratuitement
+          </button>
+        </div>
+
+        <!-- Package 2 -->
+        <div class="glass-card p-8 flex flex-col justify-between border-2 border-brand-orange relative shadow-2xl scale-105 z-10 bg-white">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-orange text-white text-[11px] font-extrabold uppercase px-4 py-1 rounded-full shadow-md">
+            🔥 Le Plus Populaire
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-brand-orange mb-2">Standard Package</div>
+            <h3 class="text-2xl font-bold text-slate-900">Concierge Premium</h3>
+            <div class="my-6">
+              <span class="text-4xl font-extrabold text-slate-900">29,99€</span>
+              <span class="text-slate-500 text-sm"> / mois</span>
+            </div>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-700 mb-8">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-orange"></i> Demandes Illimitées 24/7</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-orange"></i> Concierge Humain Dédié (Appels & Suivi)</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-orange"></i> WhatsApp & Notes Vocales</li>
+            </ul>
+          </div>
+          <button onclick="openAuthModal('signup', 'Standard')" class="w-full gradient-btn-orange text-white font-bold py-3.5 rounded-2xl transition text-sm shadow-lg">
+            S'abonner (7 Jours Gratuits)
+          </button>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="glass-card p-8 flex flex-col justify-between border border-slate-200/80 relative">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-purple-600 mb-2">Premium Package</div>
+            <h3 class="text-2xl font-bold text-slate-900">VIP & Famille</h3>
+            <div class="my-6">
+              <span class="text-4xl font-extrabold text-slate-900">69,99€</span>
+              <span class="text-slate-500 text-sm"> / mois</span>
+            </div>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-600 mb-8">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Tout l'Abonnement Premium</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Concierge Humain Dédié</li>
+            </ul>
+          </div>
+          <button onclick="openAuthModal('signup', 'Premium')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-2xl transition text-sm">
+            Rejoindre le Club VIP
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass-card max-w-md w-full p-8 relative shadow-2xl bg-white">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 p-2 rounded-xl">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-orange-100 text-brand-orange flex items-center justify-center font-bold text-2xl mx-auto mb-3">
+          <i class="fa-solid fa-sparkles"></i>
+        </div>
+        <h3 id="modalTitle" class="text-2xl font-extrabold text-slate-900">Rejoindre Aura Concierge</h3>
+      </div>
+
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Adresse Email</label>
+          <input type="email" required placeholder="nom@exemple.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-brand-orange">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Mot de passe</label>
+          <input type="password" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-brand-orange">
+        </div>
+        <button type="submit" class="w-full gradient-btn-orange text-white font-bold py-3 rounded-xl transition">
+          Valider et Accéder
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="bg-slate-900 text-white py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+      © 2026 Aura Concierge Privé BtoC. Tous droits réservés.
+    </div>
+  </footer>
+
+  <script>
+    function sendQuickPrompt(promptText) {
+      document.getElementById('conciergeInput').value = promptText;
+      handleConciergeSubmit(new Event('submit'));
+    }
+
+    function handleConciergeSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('conciergeInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendUserBubble(text);
+      input.value = '';
+      callGeminiConcierge(text);
+    }
+
+    function appendUserBubble(text) {
+      const feed = document.getElementById('conciergeChatFeed');
+      const div = document.createElement('div');
+      div.className = 'flex items-start justify-end space-x-2 my-2';
+      div.innerHTML = `
+        <div class="bg-slate-900 text-white p-3 rounded-2xl rounded-tr-none text-xs shadow-sm max-w-[85%]">
+          ${text}
+        </div>
+      `;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    async function callGeminiConcierge(userQuery) {
+      const typing = document.getElementById('conciergeTyping');
+      typing.classList.remove('hidden');
+
+      setTimeout(() => {
+        typing.classList.add('hidden');
+        appendAiConciergeBubble("Excellente idée ! Nous avons sélectionné les meilleures options et votre concierge Marc s'occupe de finaliser les réservations.", "Prise en charge Concierge & Confirmation", "25 mins");
+      }, 1200);
+    }
+
+    function appendAiConciergeBubble(reply, actionDone, savedTime) {
+      const feed = document.getElementById('conciergeChatFeed');
+      const div = document.createElement('div');
+      div.className = 'flex items-start space-x-2.5 my-2';
+      div.innerHTML = `
+        <div class="w-7 h-7 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center flex-shrink-0 text-xs font-bold mt-0.5">
+          <i class="fa-solid fa-sparkles"></i>
+        </div>
+        <div class="bg-white p-3.5 rounded-2xl rounded-tl-none border border-slate-200 shadow-sm text-slate-800 text-xs leading-relaxed max-w-[85%] space-y-2">
+          <p>${reply}</p>
+          <div class="bg-orange-50 border border-orange-200/80 p-2 rounded-xl text-[11px] text-orange-900 font-semibold flex items-center justify-between">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-brand-orange"></i> ${actionDone}</span>
+            <span class="bg-orange-200/70 text-orange-900 px-2 py-0.5 rounded-md text-[10px] font-bold">⏱️ +${savedTime}</span>
+          </div>
+        </div>
+      `;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function resetConciergeChat() {
+      document.getElementById('conciergeChatFeed').innerHTML = `
+        <div class="flex items-start space-x-2.5">
+          <div class="w-7 h-7 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center flex-shrink-0 text-xs font-bold mt-0.5">
+            <i class="fa-solid fa-sparkles"></i>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl rounded-tl-none border border-slate-200/80 shadow-sm text-slate-700 leading-relaxed">
+            Bonjour ! Je suis Aura, votre concierge personnel. Que puis-je prendre en charge pour vous aujourd'hui ?
+          </div>
+        </div>
+      `;
+    }
+
+    function openAuthModal(type, pkgName) {
+      const modal = document.getElementById('authModal');
+      const title = document.getElementById('modalTitle');
+      title.innerText = pkgName ? `Souscrire au ${pkgName}` : (type === 'login' ? 'Connexion Espace Client' : 'Rejoindre Aura Concierge');
+      modal.classList.remove('hidden');
+    }
+
+    function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      closeAuthModal();
+      showToast("Félicitations ! Votre accès Concierge Aura a été activé !");
+    }
+
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-6 right-6 bg-slate-900 text-white text-xs px-5 py-3.5 rounded-2xl shadow-2xl z-50 flex items-center gap-2 border border-orange-500/30 animate-bounce';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-brand-orange"></i> <span>${msg}</span>`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+  </script>
+</body>
+</html>
